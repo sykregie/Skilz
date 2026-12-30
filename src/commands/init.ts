@@ -9,21 +9,135 @@ import {
   loadRegistry,
 } from '../core/index.js';
 import type { AgentId, RegistryEntry, Scope } from '../schemas/index.js';
+import { auditInstalledSkills } from './doctor.js';
 import { formatRiskBadge, installSkillsBatch, padVisible } from './helpers.js';
+import { formatSkillCardLines } from './info.js';
+import { runListCommand } from './list.js';
 
 export interface InitOptions {
   offline?: boolean;
 }
 
+type MainAction = 'install' | 'explore' | 'list' | 'doctor' | 'exit';
 type WizardStep = 'scope' | 'agents' | 'mode' | 'pick' | 'confirm' | 'install';
 type SelectionMode = 'preset' | 'cherry-pick' | 'search';
 
 const BACK_VALUE = '__back__';
 
-export async function runInitCommand(options: InitOptions = {}): Promise<void> {
-  const offlineBadge = options.offline ? ` ${pc.yellow('[offline]')}` : '';
-  p.intro(`${pc.bgCyan(pc.black(' skilz '))} ${pc.dim('AI Agent Skills Package Manager')}${offlineBadge}`);
+const CATEGORY_LABELS: Record<string, string> = {
+  workflow: 'Workflow & Planning',
+  engineering: 'Engineering & Debugging',
+  frontend: 'Frontend & Motion',
+  design: 'Design & Aesthetics',
+  quality: 'Quality, Testing & Security',
+  utility: 'Productivity & Utilities',
+};
 
+async function runExploreFlow(
+  skills: RegistryEntry[],
+): Promise<{ installSkill?: RegistryEntry }> {
+  const categories = Array.from(new Set(skills.map((s) => s.category)));
+
+  while (true) {
+    const catChoice: string | symbol = await p.select<string>({
+      message: 'Choose a category to explore:',
+      options: [
+        {
+          value: 'all',
+          label: `All skills (${skills.length})`,
+          hint: 'Browse the full catalog',
+        },
+        ...categories.map((cat) => {
+          const count = skills.filter((s) => s.category === cat).length;
+          return {
+            value: cat,
+            label: `${CATEGORY_LABELS[cat] ?? cat} (${count})`,
+            hint: skills
+              .filter((s) => s.category === cat)
+              .slice(0, 3)
+              .map((s) => s.id)
+              .join(', '),
+          };
+        }),
+        {
+          value: BACK_VALUE,
+          label: pc.dim('← Back to main menu'),
+        },
+      ],
+    });
+
+    if (p.isCancel(catChoice) || catChoice === BACK_VALUE) {
+      return {};
+    }
+
+    const pool = catChoice === 'all' ? skills : skills.filter((s) => s.category === catChoice);
+
+    while (true) {
+      const skillChoice: string | symbol = await p.select<string>({
+        message: 'Select a skill to see what it does and why you need it:',
+        options: [
+          ...pool.map((s) => ({
+            value: s.id,
+            label: `${s.name} ${pc.dim(`(${s.id})`)}`,
+            hint: s.usedFor ?? s.description.slice(0, 68),
+          })),
+          {
+            value: BACK_VALUE,
+            label: pc.dim('← Back to categories'),
+          },
+        ],
+      });
+
+      if (p.isCancel(skillChoice) || skillChoice === BACK_VALUE) {
+        break;
+      }
+
+      const skill = pool.find((s) => s.id === skillChoice);
+      if (!skill) continue;
+
+      p.note(formatSkillCardLines(skill).join('\n'), `Skill Guide · ${skill.id}`);
+
+      const nextAction: 'install' | 'another' | 'categories' | 'home' | symbol = await p.select({
+        message: 'What would you like to do next?',
+        options: [
+          {
+            value: 'install' as const,
+            label: pc.green(`✓ Install ${skill.id}`),
+            hint: 'Pick scope and agents for this skill',
+          },
+          {
+            value: 'another' as const,
+            label: '← View another skill in this category',
+          },
+          {
+            value: 'categories' as const,
+            label: '← Back to categories',
+          },
+          {
+            value: 'home' as const,
+            label: pc.dim('← Main menu'),
+          },
+        ],
+      });
+
+      if (p.isCancel(nextAction) || nextAction === 'another') {
+        continue;
+      }
+      if (nextAction === 'install') {
+        return { installSkill: skill };
+      }
+      if (nextAction === 'categories') {
+        break;
+      }
+      return {};
+    }
+  }
+}
+
+async function runInstallWizard(
+  options: InitOptions,
+  preselectedSkills?: RegistryEntry[],
+): Promise<'done' | 'home'> {
   const registry = loadRegistry();
   const presets = loadPresets();
   const byId = new Map(registry.skills.map((s) => [s.id, s]));
@@ -32,34 +146,37 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
   let scope: Scope = 'workspace';
   let selectedAgents: AgentId[] = [];
   let mode: SelectionMode = 'preset';
-  let selectedEntries: RegistryEntry[] = [];
+  let selectedEntries: RegistryEntry[] = preselectedSkills ? [...preselectedSkills] : [];
+  const skipPickOnce = Boolean(preselectedSkills && preselectedSkills.length > 0);
+  let hasSkippedPick = false;
 
   while (step !== 'install') {
     if (step === 'scope') {
-      const choice: Scope | 'exit' | symbol = await p.select<Scope | 'exit'>({
+      const choice: Scope | typeof BACK_VALUE | symbol = await p.select<
+        Scope | typeof BACK_VALUE
+      >({
         message: `${pc.dim('[1/4]')} Where should skills be installed?`,
         initialValue: scope,
         options: [
           {
             value: 'workspace',
             label: 'Workspace (current project)',
-            hint: 'Writes skilz.lock.json for team sync',
+            hint: 'Saves skilz.lock.json so teammates can run skilz sync',
           },
           {
             value: 'global',
             label: 'Global (personal home directory)',
-            hint: 'Available across all projects',
+            hint: 'Available automatically in all your projects',
           },
           {
-            value: 'exit',
-            label: pc.dim('Exit'),
+            value: BACK_VALUE,
+            label: pc.dim('← Back to main menu'),
           },
         ],
       });
 
-      if (p.isCancel(choice) || choice === 'exit') {
-        p.cancel('Cancelled.');
-        return;
+      if (p.isCancel(choice) || choice === BACK_VALUE) {
+        return 'home';
       }
 
       scope = choice;
@@ -77,7 +194,7 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
             : (['antigravity', 'claude-code'] as AgentId[]);
 
       const picked = await p.multiselect<AgentId>({
-        message: `${pc.dim('[2/4]')} Select target coding agents ${pc.dim('(Space to toggle, Enter to continue, Esc to go back)')}:`,
+        message: `${pc.dim('[2/4]')} Select target coding agents ${pc.dim('(Space toggle · Enter next · Esc back)')}:`,
         initialValues: initial,
         options: ALL_AGENT_IDS.map((id) => {
           const targetDir =
@@ -98,7 +215,12 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
       }
 
       selectedAgents = picked;
-      step = 'mode';
+      if (skipPickOnce && !hasSkippedPick) {
+        hasSkippedPick = true;
+        step = 'confirm';
+      } else {
+        step = 'mode';
+      }
       continue;
     }
 
@@ -111,8 +233,8 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
         options: [
           {
             value: 'preset',
-            label: 'Curated preset',
-            hint: `${presets.length} conflict-free bundles`,
+            label: 'Pick a curated preset',
+            hint: `${presets.length} ready-made bundles (e.g. core-dev, full-stack, low-token)`,
           },
           {
             value: 'cherry-pick',
@@ -121,8 +243,8 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
           },
           {
             value: 'search',
-            label: 'Filter by keyword / category',
-            hint: 'Quick search before selecting',
+            label: 'Filter by keyword',
+            hint: 'Quickly narrow down by topic (e.g. frontend, security, git)',
           },
           {
             value: BACK_VALUE,
@@ -143,8 +265,8 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
 
     if (step === 'pick') {
       if (mode === 'preset') {
-        const presetId = await p.select<string>({
-          message: `${pc.dim('[3/4]')} Choose a preset:`,
+        const presetId: string | symbol = await p.select<string>({
+          message: `${pc.dim('[3/4]')} Choose a curated preset:`,
           options: [
             ...presets.map((preset) => ({
               value: preset.id,
@@ -173,12 +295,11 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
         continue;
       }
 
-      // cherry-pick or search
       let pool = registry.skills;
       if (mode === 'search') {
         const keyword = await p.text({
-          message: `${pc.dim('[3/4]')} Filter skills by keyword ${pc.dim('(leave empty for all, Esc to go back)')}:`,
-          placeholder: 'e.g. frontend, workflow, git, design',
+          message: `${pc.dim('[3/4]')} Filter skills by keyword ${pc.dim('(Enter for all · Esc back)')}:`,
+          placeholder: 'e.g. debug, frontend, security, git',
         });
 
         if (p.isCancel(keyword)) {
@@ -189,7 +310,10 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
         const q = keyword.trim().toLowerCase();
         if (q) {
           pool = registry.skills.filter((s) =>
-            [s.id, s.name, s.description, s.category, ...s.tags].join(' ').toLowerCase().includes(q),
+            [s.id, s.name, s.description, s.usedFor ?? '', s.why ?? '', s.category, ...s.tags]
+              .join(' ')
+              .toLowerCase()
+              .includes(q),
           );
         }
         if (pool.length === 0) {
@@ -200,21 +324,23 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
 
       const grouped: Record<string, Array<{ value: string; label: string; hint: string }>> = {};
       for (const skill of pool) {
-        const groupKey = skill.category.toUpperCase();
+        const groupKey = CATEGORY_LABELS[skill.category] ?? skill.category.toUpperCase();
         const ready = isSkillCached(skill.id) || skill.source.type === 'local';
-        const statusTag = ready ? 'offline-ready' : 'github';
+        const statusTag = ready ? 'offline' : 'github';
         if (!grouped[groupKey]) grouped[groupKey] = [];
         grouped[groupKey].push({
           value: skill.id,
           label: `${skill.name} ${pc.dim(`(${skill.id})`)}`,
-          hint: `${skill.risk} · ${statusTag} — ${skill.description.slice(0, 62)}`,
+          hint: `[${statusTag}] ${skill.usedFor ?? skill.description.slice(0, 62)}`,
         });
       }
 
       const pickedIds = await p.groupMultiselect<string>({
-        message: `${pc.dim('[3/4]')} Select skills ${pc.dim('(Space to toggle, Enter to review, Esc to go back)')}:`,
+        message: `${pc.dim('[3/4]')} Select skills ${pc.dim('(Space toggle · Enter review · Esc back)')}:`,
         options: grouped,
-        initialValues: selectedEntries.map((s) => s.id).filter((id) => pool.some((s) => s.id === id)),
+        initialValues: selectedEntries
+          .map((s) => s.id)
+          .filter((id) => pool.some((s) => s.id === id)),
         required: true,
       });
 
@@ -242,7 +368,11 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
         .map((s) => {
           const ready = isSkillCached(s.id) || s.source.type === 'local';
           const srcLabel = ready ? pc.green('offline-ready') : pc.dim('download');
-          return `  ${padVisible(pc.bold(s.id), 18)} ${padVisible(formatRiskBadge(s.risk), 14)} ${srcLabel}`;
+          const summary = s.usedFor ?? s.description;
+          return [
+            `  ${padVisible(pc.bold(s.id), 18)} ${padVisible(formatRiskBadge(s.risk), 14)} ${srcLabel}`,
+            `    ${pc.dim(summary)}`,
+          ].join('\n');
         })
         .join('\n');
 
@@ -254,51 +384,49 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
 
       p.note(
         [
-          `${pc.bold('Scope:')}  ${scope === 'workspace' ? 'Workspace (writes skilz.lock.json)' : 'Global (home directory)'}`,
+          `${pc.bold('Scope:')}   ${scope === 'workspace' ? 'Workspace (writes skilz.lock.json)' : 'Global (home directory)'}`,
           `${pc.bold('Agents:')}\n${agentLines}`,
           `${pc.bold(`Skills (${selectedEntries.length}):`)}\n${skillLines}${riskNotice}`,
         ].join('\n\n'),
         'Review installation plan',
       );
 
-      const action = await p.select<'install' | 'pick' | 'agents' | 'scope' | 'exit'>({
-        message: `${pc.dim('[4/4]')} Proceed with installation?`,
+      const action: 'install' | 'pick' | 'agents' | 'scope' | 'home' | symbol = await p.select({
+        message: `${pc.dim('[4/4]')} Ready to install?`,
         options: [
           {
-            value: 'install',
+            value: 'install' as const,
             label: pc.green(`✓ Install ${selectedEntries.length} skill(s)`),
           },
           {
-            value: 'pick',
-            label: '← Back to skill selection',
+            value: 'pick' as const,
+            label: '← Change selected skills',
           },
           {
-            value: 'agents',
+            value: 'agents' as const,
             label: '← Change target agents',
           },
           {
-            value: 'scope',
+            value: 'scope' as const,
             label: '← Change scope',
           },
           {
-            value: 'exit',
-            label: pc.dim('✕ Cancel'),
+            value: 'home' as const,
+            label: pc.dim('← Cancel to main menu'),
           },
         ],
       });
 
-      if (p.isCancel(action) || action === 'exit') {
-        p.cancel('Installation cancelled.');
-        return;
+      if (p.isCancel(action) || action === 'home') {
+        return 'home';
       }
 
-      step = action;
+      step = action === 'pick' ? 'mode' : action;
     }
   }
 
   if (selectedEntries.length === 0) {
-    p.outro('No skills selected.');
-    return;
+    return 'home';
   }
 
   const spinner = p.spinner();
@@ -332,4 +460,91 @@ export async function runInitCommand(options: InitOptions = {}): Promise<void> {
       ? pc.green(`Installed ${result.installed.length} skill(s) successfully.`)
       : pc.yellow(`Installed ${result.installed.length} skill(s), ${result.failed.length} failed.`),
   );
+
+  return 'done';
+}
+
+export async function runInitCommand(options: InitOptions = {}): Promise<void> {
+  const offlineBadge = options.offline ? ` ${pc.yellow('[offline]')}` : '';
+  p.intro(
+    `${pc.bgCyan(pc.black(' skilz '))} ${pc.dim('AI Agent Skills Package Manager')}${offlineBadge}`,
+  );
+
+  const registry = loadRegistry();
+
+  while (true) {
+    const action: MainAction | symbol = await p.select<MainAction>({
+      message: 'What would you like to do?',
+      options: [
+        {
+          value: 'install',
+          label: 'Install skills',
+          hint: 'Guided setup: pick scope, agents, and presets or individual skills',
+        },
+        {
+          value: 'explore',
+          label: 'Explore skills (what each does & why you need it)',
+          hint: `Browse all ${registry.skills.length} curated skills with clear explanations`,
+        },
+        {
+          value: 'list',
+          label: 'View installed skills',
+          hint: 'See active skills in workspace and global folders',
+        },
+        {
+          value: 'doctor',
+          label: 'Run health check (doctor)',
+          hint: 'Audit symlinks, SKILL.md frontmatter, and conflicts',
+        },
+        {
+          value: 'exit',
+          label: pc.dim('Exit'),
+        },
+      ],
+    });
+
+    if (p.isCancel(action) || action === 'exit') {
+      p.outro(pc.dim('Bye! Run `skilz --help` anytime to see all commands.'));
+      return;
+    }
+
+    if (action === 'install') {
+      const outcome = await runInstallWizard(options);
+      if (outcome === 'done') return;
+      continue;
+    }
+
+    if (action === 'explore') {
+      const { installSkill } = await runExploreFlow(registry.skills);
+      if (installSkill) {
+        const outcome = await runInstallWizard(options, [installSkill]);
+        if (outcome === 'done') return;
+      }
+      continue;
+    }
+
+    if (action === 'list') {
+      console.log('');
+      runListCommand({ global: false });
+      console.log('');
+      runListCommand({ global: true });
+      console.log('');
+      continue;
+    }
+
+    if (action === 'doctor') {
+      const ws = auditInstalledSkills('workspace');
+      const gl = auditInstalledSkills('global');
+      const totalChecked = ws.checked + gl.checked;
+      const allIssues = [...ws.issues, ...gl.issues];
+      const summary =
+        allIssues.length === 0
+          ? pc.green(`✓ Checked ${totalChecked} installed skill link(s): everything is healthy.`)
+          : allIssues
+              .map((i) => `${i.severity === 'error' ? pc.red('✗') : pc.yellow('!')} [${i.agent}] ${i.skillDirName}: ${i.message}`)
+              .join('\n');
+
+      p.note(summary, 'skilz doctor');
+    }
+  }
 }

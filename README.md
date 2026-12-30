@@ -28,7 +28,8 @@ npx skilz add minimal-starter --offline
 
 | Command | Description |
 | --- | --- |
-| `skilz` / `skilz init` | Interactive TUI: choose scope, auto-detect agents, pick a preset or cherry-pick skills by category. |
+| `skilz` / `skilz init` | Interactive TUI: explore what each skill does & why you need it, or install with full Back navigation. |
+| `skilz info <skill-or-preset>` | Show a clean card explaining what a skill/preset is used for, why you need it, risk tier, and install command. |
 | `skilz add <skill-or-preset...>` | Non-interactive install (`--agent`, `--global`, `--offline`). |
 | `skilz remove [skills...]` | Interactive or direct removal of agent links without deleting `~/.skilz/cache`. |
 | `skilz list` | Display installed skills, target agents, cache status, and risk tier (`--global`). |
@@ -58,7 +59,7 @@ npx skilz add minimal-starter --offline
 - **Offline-first local cache:** Downloaded skills are stored canonically in `~/.skilz/cache/<skill-id>/` (overrideable via `SKILZ_CACHE_DIR`).
 - **Cross-OS linking:** Uses symlinks on Linux/macOS; on Windows attempts directory junctions (`junction`) first and automatically falls back to a clean directory copy if symlink privileges are unavailable.
 - **Team reproducibility:** Workspace installs write `skilz.lock.json` so teammates can run `skilz sync` to restore the exact setup.
-- **Curated presets & community skills:** Conflict-free bundles live in `presets/` (`core-dev`, `frontend-craft`, `minimal-starter`), and original community skills live in `skills/`.
+- **Curated presets & community skills:** Conflict-free bundles live in `presets/` (`core-dev`, `frontend-craft`, `full-stack`, `low-token`, `minimal-starter`), and 9 offline-ready community skills live in `skills/`.
 
 ---
 

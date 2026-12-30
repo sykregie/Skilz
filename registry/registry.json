@@ -1,11 +1,13 @@
 {
-  "version": "1.0.0",
-  "updatedAt": "2026-12-30T00:00:00.000Z",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-31T00:00:00.000Z",
   "skills": [
     {
       "id": "superpowers",
       "name": "Superpowers",
       "description": "Structured agentic software engineering workflow covering brainstorming, planning, TDD, debugging, and code review.",
+      "usedFor": "End-to-end feature delivery with structured planning, TDD, and review gates.",
+      "why": "Stops agents from rushing into messy code by enforcing a disciplined plan-test-verify workflow.",
       "category": "workflow",
       "tags": ["tdd", "planning", "debugging", "workflow", "engineering"],
       "license": "MIT",
@@ -23,6 +25,8 @@
       "id": "grill-me",
       "name": "Grill Me",
       "description": "Relentlessly interviews you about a plan or design to resolve ambiguities and surface edge cases before coding.",
+      "usedFor": "Stress-testing specs, architectures, and feature ideas before writing code.",
+      "why": "Catches hidden assumptions and edge cases up front so you don't waste hours rebuilding the wrong thing.",
       "category": "workflow",
       "tags": ["planning", "interview", "design", "spec", "architecture"],
       "license": "MIT",
@@ -40,6 +44,8 @@
       "id": "handoff",
       "name": "Handoff",
       "description": "Generates concise, high-signal session handoff summaries so a fresh agent context can resume without losing state.",
+      "usedFor": "Summarizing progress, decisions, and next steps when switching or resetting chat sessions.",
+      "why": "Prevents context-window amnesia so a new session picks up seamlessly without repeating past mistakes.",
       "category": "workflow",
       "tags": ["handoff", "context", "memory", "session", "workflow"],
       "license": "MIT",
@@ -57,6 +63,8 @@
       "id": "agent-skills",
       "name": "Agent Skills",
       "description": "Production engineering skills for web performance, architecture audits, accessibility, and pragmatic code delivery.",
+      "usedFor": "Auditing web performance, accessibility, and production engineering quality.",
+      "why": "Brings battle-tested web engineering standards directly into your agent's default habits.",
       "category": "engineering",
       "tags": ["engineering", "performance", "architecture", "web", "best-practices"],
       "license": "MIT",
@@ -74,6 +82,8 @@
       "id": "ponytail",
       "name": "Ponytail",
       "description": "Disciplined engineering workflow skill that keeps agent changes scoped, verifiable, and easy to review.",
+      "usedFor": "Keeping multi-file agent edits tightly scoped and verifiable.",
+      "why": "Prevents sprawling diffs and unrequested side-edits that make pull requests painful to review.",
       "category": "engineering",
       "tags": ["workflow", "discipline", "review", "scoping"],
       "license": "MIT",
@@ -91,6 +101,8 @@
       "id": "gsd-core",
       "name": "GSD Core",
       "description": "Get-Stuff-Done core execution protocol for breaking complex projects into atomic, verifiable milestones.",
+      "usedFor": "Breaking large projects into small, concrete, verifiable milestones.",
+      "why": "Keeps long coding tasks moving forward with clear checkpoints instead of stalling mid-way.",
       "category": "workflow",
       "tags": ["milestones", "execution", "planning", "delivery"],
       "license": "MIT",
@@ -108,6 +120,8 @@
       "id": "frontend-design",
       "name": "Frontend Design",
       "description": "Guides agents to craft distinctive, production-grade frontend interfaces with deliberate typography, color, and motion.",
+      "usedFor": "Building polished web pages, dashboards, and components with strong visual identity.",
+      "why": "Replaces bland, cookie-cutter AI layouts with cohesive typography, color systems, and spacing.",
       "category": "frontend",
       "tags": ["ui", "design", "css", "typography", "frontend"],
       "license": "Apache-2.0",
@@ -125,6 +139,8 @@
       "id": "taste-skill",
       "name": "Taste Skill",
       "description": "Opinionated aesthetic taste guidelines to eliminate generic AI UI patterns and elevate visual polish.",
+      "usedFor": "Upgrading visual taste, color restraint, and modern UI craft.",
+      "why": "Eliminates cliché gradients and cluttered cards so your app feels intentionally designed.",
       "category": "design",
       "tags": ["taste", "aesthetics", "ui", "design", "polish"],
       "license": "MIT",
@@ -142,6 +158,8 @@
       "id": "impeccable",
       "name": "Impeccable",
       "description": "Design critique and craft toolkit for refining layout rhythm, visual hierarchy, copy clarity, and micro-interactions.",
+      "usedFor": "Critiquing and polishing UI layout hierarchy, microcopy, and UX details.",
+      "why": "Gives you an automated design review pass that spots alignment, contrast, and UX friction.",
       "category": "design",
       "tags": ["design", "critique", "layout", "hierarchy", "ux"],
       "license": "Apache-2.0",
@@ -159,6 +177,8 @@
       "id": "emil-design",
       "name": "Emil Design",
       "description": "Design engineering principles for tactile web animations, spring physics, and responsive UI interactions.",
+      "usedFor": "Crafting smooth, natural web animations and responsive interactive components.",
+      "why": "Makes transitions feel fast and tactile instead of sluggish or jarring.",
       "category": "frontend",
       "tags": ["animation", "motion", "design-engineering", "react", "ui"],
       "license": "MIT",
@@ -176,6 +196,8 @@
       "id": "humanizer",
       "name": "Humanizer",
       "description": "Removes stiff AI writing patterns and filler phrasing to make documentation, commit messages, and copy read naturally.",
+      "usedFor": "Editing READMEs, release notes, UI microcopy, and articles to sound human.",
+      "why": "Strips out robotic phrases and filler so your writing is direct, natural, and trustworthy.",
       "category": "quality",
       "tags": ["writing", "copywriting", "docs", "editing", "quality"],
       "license": "MIT",
@@ -193,6 +215,8 @@
       "id": "skill-creator",
       "name": "Skill Creator",
       "description": "Step-by-step guide and conventions for authoring, structuring, and testing high-signal SKILL.md packages.",
+      "usedFor": "Authoring and packaging your own custom SKILL.md skills.",
+      "why": "Ensures your custom skills trigger reliably and follow the open SKILL.md standard.",
       "category": "utility",
       "tags": ["authoring", "skill-md", "meta", "tooling"],
       "license": "Apache-2.0",
@@ -207,9 +231,68 @@
       }
     },
     {
+      "id": "webapp-testing",
+      "name": "Webapp Testing",
+      "description": "Toolkit for verifying live web applications in a real browser using Playwright scripts, screenshots, and console checks.",
+      "usedFor": "End-to-end testing of local web apps, forms, and UI flows in a real browser.",
+      "why": "Catches broken buttons, console errors, and visual regressions that unit tests miss.",
+      "category": "quality",
+      "tags": ["playwright", "e2e", "browser", "testing", "frontend"],
+      "license": "Apache-2.0",
+      "risk": "runs-scripts",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/webapp-testing"
+      }
+    },
+    {
+      "id": "mcp-builder",
+      "name": "MCP Builder",
+      "description": "Best practices and step-by-step workflow for building reliable Model Context Protocol (MCP) servers in TypeScript or Python.",
+      "usedFor": "Creating custom MCP servers that connect AI agents to your APIs and tools.",
+      "why": "Helps you design clean tool schemas, error handling, and pagination so agents use your MCP reliably.",
+      "category": "engineering",
+      "tags": ["mcp", "tools", "typescript", "python", "integrations"],
+      "license": "Apache-2.0",
+      "risk": "text-only",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/mcp-builder"
+      }
+    },
+    {
+      "id": "doc-coauthoring",
+      "name": "Doc Co-authoring",
+      "description": "Structured workflow for co-writing technical specs, RFCs, architecture docs, and design proposals.",
+      "usedFor": "Drafting and refining technical proposals, RFCs, and design documents.",
+      "why": "Turns scattered notes into clear, decision-ready engineering documents faster.",
+      "category": "workflow",
+      "tags": ["rfc", "specs", "writing", "docs", "planning"],
+      "license": "Apache-2.0",
+      "risk": "text-only",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/doc-coauthoring"
+      }
+    },
+    {
       "id": "clean-commit",
       "name": "Clean Commit",
       "description": "Crafts atomic Conventional Commits messages with clear intent, scoped subjects, and zero fluff.",
+      "usedFor": "Generating clear Conventional Commits messages from your staged git diff.",
+      "why": "Eliminates vague 'fix stuff' commits and keeps git history readable for changelogs and teammates.",
       "category": "utility",
       "tags": ["git", "commits", "conventional-commits", "community"],
       "license": "MIT",
@@ -224,6 +307,8 @@
       "id": "pr-reviewer",
       "name": "PR Reviewer",
       "description": "Performs structured, high-signal pull request reviews focused on correctness, security, edge cases, and maintainability.",
+      "usedFor": "Reviewing pull requests and local diffs before merging.",
+      "why": "Surfaces real bugs, security risks, and missing tests without drowning you in style nitpicks.",
       "category": "quality",
       "tags": ["code-review", "pr", "security", "quality", "community"],
       "license": "MIT",
@@ -238,6 +323,8 @@
       "id": "token-saver",
       "name": "Token Saver",
       "description": "Keeps agent responses, file reads, and tool calls lean to minimize context bloat and token spend.",
+      "usedFor": "Reducing context window usage and speeding up everyday coding sessions.",
+      "why": "Cuts wasted tokens and keeps long sessions sharp instead of hitting context limits early.",
       "category": "utility",
       "tags": ["tokens", "efficiency", "context", "low-token", "community"],
       "license": "MIT",
@@ -246,6 +333,102 @@
       "source": {
         "type": "local",
         "path": "skills/token-saver"
+      }
+    },
+    {
+      "id": "debug-detective",
+      "name": "Debug Detective",
+      "description": "Guides systematic root-cause debugging by reproducing issues, isolating variables, and verifying fixes instead of guessing.",
+      "usedFor": "Tracking down tricky bugs, test failures, and runtime crashes.",
+      "why": "Stops agents from making blind trial-and-error edits and locks every fix in with a regression test.",
+      "category": "engineering",
+      "tags": ["debugging", "root-cause", "troubleshooting", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/debug-detective"
+      }
+    },
+    {
+      "id": "test-writer",
+      "name": "Test Writer",
+      "description": "Writes focused, behavior-driven unit and integration tests covering happy paths, edge cases, and failure modes without brittle mocks.",
+      "usedFor": "Adding reliable unit and integration tests for new features or bug fixes.",
+      "why": "Produces tests that catch real regressions without breaking every time you refactor internals.",
+      "category": "quality",
+      "tags": ["testing", "unit-tests", "vitest", "jest", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/test-writer"
+      }
+    },
+    {
+      "id": "refactor-safe",
+      "name": "Refactor Safe",
+      "description": "Performs incremental, behavior-preserving refactors in small verified steps without introducing silent regressions.",
+      "usedFor": "Cleaning up messy code, splitting large files, and reducing technical debt safely.",
+      "why": "Prevents risky big-bang rewrites by verifying behavior after every small step.",
+      "category": "engineering",
+      "tags": ["refactoring", "clean-code", "maintainability", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/refactor-safe"
+      }
+    },
+    {
+      "id": "security-audit",
+      "name": "Security Audit",
+      "description": "Audits application code and configs for common security flaws including injection, path traversal, auth bypass, and secret exposure.",
+      "usedFor": "Checking endpoints, file operations, auth flows, and configs for vulnerabilities.",
+      "why": "Catches high-impact security issues before your code ships to production or goes open source.",
+      "category": "quality",
+      "tags": ["security", "appsec", "owasp", "audit", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/security-audit"
+      }
+    },
+    {
+      "id": "api-architect",
+      "name": "API Architect",
+      "description": "Designs clean, predictable REST and RPC APIs with consistent schemas, pagination, status codes, and clear error contracts.",
+      "usedFor": "Designing backend endpoints, JSON contracts, validation, and error responses.",
+      "why": "Keeps your API consistent and predictable so frontend and external clients integrate effortlessly.",
+      "category": "engineering",
+      "tags": ["api", "rest", "backend", "schema", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/api-architect"
+      }
+    },
+    {
+      "id": "doc-writer",
+      "name": "Doc Writer",
+      "description": "Writes crisp, developer-first READMEs, setup guides, and API documentation with working examples and zero marketing fluff.",
+      "usedFor": "Writing READMEs, quickstart guides, and clear developer documentation.",
+      "why": "Helps new users and contributors get running in 30 seconds instead of guessing how your repo works.",
+      "category": "utility",
+      "tags": ["docs", "readme", "markdown", "onboarding", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/doc-writer"
       }
     }
   ]

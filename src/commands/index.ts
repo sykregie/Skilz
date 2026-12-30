@@ -4,6 +4,7 @@ export * from './add.js';
 export * from './remove.js';
 export * from './list.js';
 export * from './search.js';
+export * from './info.js';
 export * from './sync.js';
 export * from './update.js';
 export * from './doctor.js';

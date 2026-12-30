@@ -4,6 +4,7 @@ import {
   runAddCommand,
   runCreateCommand,
   runDoctorCommand,
+  runInfoCommand,
   runInitCommand,
   runListCommand,
   runRemoveCommand,
@@ -68,6 +69,13 @@ program
   .description('Search the curated registry by name, tag, category, or description')
   .action((query = '') => {
     runSearchCommand(query);
+  });
+
+program
+  .command('info <skill-or-preset>')
+  .description('Show what a skill or preset is used for, why you need it, and how to install it')
+  .action((target: string) => {
+    runInfoCommand(target);
   });
 
 program

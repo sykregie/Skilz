@@ -19,16 +19,17 @@ export function runSearchCommand(query: string): void {
   }
 
   if (presets.length > 0) {
+    console.log('');
     console.log(pc.bold(`Presets (${presets.length})`));
-    console.log(pc.dim(`  ${padVisible('ID', 20)} ${padVisible('NAME', 20)} SKILLS`));
     console.log(pc.dim(`  ${'─'.repeat(72)}`));
     for (const preset of presets) {
       console.log(
-        `  ${padVisible(pc.magenta(preset.id), 20)} ${padVisible(preset.name, 20)} ${pc.dim(preset.skills.join(', '))}`,
+        `  ${padVisible(pc.magenta(pc.bold(preset.id)), 20)} ${pc.bold(preset.name)} ${pc.dim(`(${preset.skills.length} skills)`)}`,
       );
-      console.log(`  ${' '.repeat(20)} ${pc.dim(preset.description)}`);
+      console.log(`  ${' '.repeat(20)} ${preset.description}`);
+      console.log(`  ${' '.repeat(20)} ${pc.dim(`includes: ${preset.skills.join(', ')}`)}`);
+      console.log('');
     }
-    console.log('');
   }
 
   if (results.length > 0) {
@@ -39,16 +40,25 @@ export function runSearchCommand(query: string): void {
       ),
     );
     console.log(pc.dim(`  ${'─'.repeat(72)}`));
+
     for (const skill of results) {
-      const cached =
-        isSkillCached(skill.id) || skill.source.type === 'local'
-          ? pc.green('offline-ready')
-          : pc.dim('github');
+      const ready = isSkillCached(skill.id) || skill.source.type === 'local';
+      const sourceText = ready ? pc.green('offline-ready') : pc.dim('github');
+      const usedFor = skill.usedFor ?? skill.description;
+      const why = skill.why;
+
       console.log(
-        `  ${padVisible(pc.cyan(skill.id), 20)} ${padVisible(pc.dim(skill.category), 13)} ${padVisible(formatRiskBadge(skill.risk), 14)} ${cached}`,
+        `  ${padVisible(pc.cyan(pc.bold(skill.id)), 20)} ${padVisible(pc.dim(skill.category), 13)} ${padVisible(formatRiskBadge(skill.risk), 14)} ${sourceText}`,
       );
-      console.log(`  ${' '.repeat(20)} ${skill.description}`);
-      console.log(`  ${' '.repeat(20)} ${pc.dim(`tags: ${skill.tags.join(', ')}`)}`);
+      console.log(`  ${pc.dim('Use for:')} ${usedFor}`);
+      if (why) {
+        console.log(`  ${pc.dim('Why:')}     ${pc.green(why)}`);
+      }
+      console.log('');
     }
+
+    console.log(
+      pc.dim('Tip: Run `skilz info <id>` for full details or `skilz add <id>` to install.'),
+    );
   }
 }

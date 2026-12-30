@@ -1,0 +1,12 @@
+{
+  "id": "low-token",
+  "name": "Low-Token Essentials",
+  "description": "Fast, offline-ready everyday engineering pack designed to keep context lean and token usage low.",
+  "skills": [
+    "token-saver",
+    "debug-detective",
+    "clean-commit",
+    "pr-reviewer"
+  ],
+  "tags": ["low-token", "fast", "offline", "essentials"]
+}

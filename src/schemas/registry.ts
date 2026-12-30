@@ -52,6 +52,10 @@ export const RegistryEntrySchema = z.object({
     .regex(SKILL_ID_REGEX, 'Skill ID must be lowercase kebab-case'),
   name: z.string().min(2).max(80),
   description: z.string().min(10).max(500),
+  /** Plain-English summary of what this skill is used for */
+  usedFor: z.string().min(6).max(240).optional(),
+  /** Clear explanation of why a developer benefits from installing this skill */
+  why: z.string().min(10).max(320).optional(),
   category: SkillCategorySchema,
   tags: z.array(z.string().min(1).max(32)).min(1),
   license: z.string().min(1),

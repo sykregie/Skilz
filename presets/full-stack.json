@@ -1,0 +1,14 @@
+{
+  "id": "full-stack",
+  "name": "Full-Stack Pro",
+  "description": "Complete bundle for full-stack apps: API design, frontend polish, root-cause debugging, tests, and security audits.",
+  "skills": [
+    "api-architect",
+    "frontend-design",
+    "debug-detective",
+    "test-writer",
+    "security-audit",
+    "clean-commit"
+  ],
+  "tags": ["full-stack", "backend", "frontend", "security", "testing"]
+}
