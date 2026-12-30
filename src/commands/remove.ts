@@ -38,6 +38,16 @@ export async function runRemoveCommand(skills: string[], options: RemoveOptions)
   let toRemove = skills;
 
   if (toRemove.length === 0) {
+    if (!process.stdin.isTTY) {
+      console.error(
+        pc.yellow(
+          'Interactive removal requires a TTY. Pass skill IDs directly: `skilz remove <skill-id>`',
+        ),
+      );
+      process.exitCode = 1;
+      return;
+    }
+
     const installed = Array.from(collectInstalledSkills(targetAgents, scope, cwd)).sort();
     if (installed.length === 0) {
       console.log(pc.dim(`No installed skills found in ${scope} scope.`));

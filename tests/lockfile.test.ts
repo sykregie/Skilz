@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -62,5 +62,16 @@ describe('Lockfile Management & Reconciliation', () => {
     // Removing with no agent filter deletes the skill entry entirely
     const cleared = removeSkillFromLockfile(partial, 'clean-commit');
     expect(cleared.skills['clean-commit']).toBeUndefined();
+  });
+
+  it('throws a clear error message on malformed skilz.lock.json', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'skilz-lock-bad-'));
+    tempDirs.push(dir);
+
+    writeFileSync(join(dir, 'skilz.lock.json'), '{ not valid json', 'utf-8');
+    expect(() => readLockfile(dir)).toThrow(/Malformed JSON in skilz\.lock\.json/);
+
+    writeFileSync(join(dir, 'skilz.lock.json'), JSON.stringify({ version: 99 }), 'utf-8');
+    expect(() => readLockfile(dir)).toThrow(/Invalid skilz\.lock\.json/);
   });
 });

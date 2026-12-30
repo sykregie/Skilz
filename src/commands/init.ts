@@ -551,6 +551,16 @@ async function runInstallWizard(
 }
 
 export async function runInitCommand(options: InitOptions = {}): Promise<void> {
+  if (!process.stdin.isTTY) {
+    console.error(
+      pc.yellow(
+        'Interactive mode requires a TTY terminal. Use non-interactive commands like `skilz add <skill>`, `skilz search`, or `skilz --help`.',
+      ),
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const offlineBadge = options.offline ? ` ${pc.yellow('[offline]')}` : '';
   p.intro(
     `${pc.bgCyan(pc.black(' skilz '))} ${pc.dim('AI Agent Skills Package Manager')}${offlineBadge}`,

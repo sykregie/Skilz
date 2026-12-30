@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a bug in the skilz CLI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Exact command run and terminal output
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS & Node.js version
+      placeholder: e.g. Ubuntu 24.04 / Windows 11 / macOS 15, Node v22.x
+    validations:
+      required: true

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync } from 'node:fs';
 import pc from 'picocolors';
 import {
   AGENTS,
@@ -29,6 +29,12 @@ export function runListCommand(options: ListOptions = {}): void {
     if (!existsSync(root)) continue;
     for (const entryName of readdirSync(root)) {
       if (entryName.startsWith('.')) continue;
+      try {
+        const stat = lstatSync(getAgentSkillPath(agentId, entryName, scope, { cwd }));
+        if (!stat.isDirectory() && !stat.isSymbolicLink()) continue;
+      } catch {
+        continue;
+      }
       const list = skillAgents.get(entryName) ?? [];
       list.push(agentId);
       skillAgents.set(entryName, list);

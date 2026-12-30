@@ -1,0 +1,31 @@
+name: Suggest or Add a Skill
+description: Propose an upstream GitHub skill or community skill for the skilz registry
+title: "[Skill]: "
+labels: ["skill-request"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Upstream GitHub Repository
+      placeholder: owner/repo (or "community skill")
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - developer
+        - designer
+        - video-editor
+        - writer
+        - qa-security
+    validations:
+      required: true
+  - type: textarea
+    id: used_for
+    attributes:
+      label: What is this skill used for, and why do developers need it?
+      placeholder: Plain-English explanation of the problem it solves
+    validations:
+      required: true

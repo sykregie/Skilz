@@ -28,8 +28,26 @@ export function readLockfile(cwd = process.cwd()): Lockfile | null {
   if (!existsSync(lockPath)) {
     return null;
   }
-  const raw = JSON.parse(readFileSync(lockPath, 'utf-8'));
-  return LockfileSchema.parse(raw);
+  try {
+    const raw = JSON.parse(readFileSync(lockPath, 'utf-8'));
+    const parsed = LockfileSchema.safeParse(raw);
+    if (!parsed.success) {
+      const details = parsed.error.issues
+        .map((i) => `${i.path.join('.') || 'root'}: ${i.message}`)
+        .join('; ');
+      throw new Error(
+        `Invalid ${LOCKFILE_NAME} (${details}). Fix the file or delete it and re-run \`skilz init\`.`,
+      );
+    }
+    return parsed.data;
+  } catch (err) {
+    if (err instanceof SyntaxError) {
+      throw new Error(
+        `Malformed JSON in ${LOCKFILE_NAME}: ${err.message}. Fix the syntax or delete it and re-run \`skilz init\`.`,
+      );
+    }
+    throw err;
+  }
 }
 
 export function writeLockfile(lockfile: Lockfile, cwd = process.cwd()): string {

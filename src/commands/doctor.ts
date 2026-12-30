@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync } from 'node:fs';
 import pc from 'picocolors';
 import {
   AGENTS,
@@ -34,7 +34,15 @@ export function auditInstalledSkills(
     if (!existsSync(root)) continue;
 
     const declaredNames = new Map<string, string[]>();
-    const entries = readdirSync(root).filter((n) => !n.startsWith('.'));
+    const entries = readdirSync(root).filter((n) => {
+      if (n.startsWith('.')) return false;
+      try {
+        const stat = lstatSync(getAgentSkillPath(agentId, n, scope, options));
+        return stat.isDirectory() || stat.isSymbolicLink();
+      } catch {
+        return false;
+      }
+    });
 
     for (const dirName of entries) {
       checked++;

@@ -41,6 +41,16 @@ export function resolvePackageRoot(): string {
   );
 }
 
+export function loadPackageVersion(rootDir = resolvePackageRoot()): string {
+  try {
+    const pkgPath = join(rootDir, 'package.json');
+    const pkg = JSON.parse(readFileSync(pkgPath, 'utf-8')) as { version?: string };
+    return pkg.version ?? '0.1.0';
+  } catch {
+    return '0.1.0';
+  }
+}
+
 export function loadRegistry(rootDir = resolvePackageRoot()): Registry {
   const registryPath = join(rootDir, 'registry', 'registry.json');
   const raw = JSON.parse(readFileSync(registryPath, 'utf-8'));

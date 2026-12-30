@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import pc from 'picocolors';
+import { loadPackageVersion } from './core/index.js';
 import {
   runAddCommand,
   runCreateCommand,
@@ -18,7 +19,7 @@ const program = new Command();
 program
   .name('skilz')
   .description('Offline-first CLI package manager and curated hub for AI coding agent skills')
-  .version('0.1.0');
+  .version(loadPackageVersion());
 
 // Default command: `skilz` launches the interactive TUI
 program

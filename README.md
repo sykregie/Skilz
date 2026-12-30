@@ -1,26 +1,32 @@
 # skilz
 
-An open-source, offline-first CLI package manager and curated hub for AI coding agent skills following the open `SKILL.md` standard.
+[![CI](https://github.com/sykregie/Skilz/actions/workflows/ci.yml/badge.svg)](https://github.com/sykregie/Skilz/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
 
-Fetch once from a central registry, interactively cherry-pick curated skills or conflict-free presets, and automatically link them into the native discovery folders of your coding agents.
+An offline-first CLI package manager and curated hub for AI coding agent skills following the open `SKILL.md` standard.
+
+Fetch skills once from a central registry, explore what each skill does and why you need it, and link them cleanly into the native discovery folders of your coding agents—on Linux, macOS, and Windows.
 
 ---
 
 ## Quickstart
 
 ```bash
-# Launch the interactive TUI picker
+# Launch the interactive menu (explore skills, install by role/preset, run doctor)
 npx skilz
 
-# Install a curated preset into the current workspace
+# Install a curated preset into the current project
 npx skilz add core-dev
 
-# Install specific skills globally for specific agents
-npx skilz add frontend-design humanizer --global --agent antigravity claude-code
-
-# Install completely offline from local cache / bundled community skills
+# Install offline-ready community skills without network access
 npx skilz add minimal-starter --offline
+
+# Install globally for specific agents
+npx skilz add frontend-design humanizer --global --agent antigravity claude-code
 ```
+
+Once installed, your AI agent **automatically discovers** the linked `SKILL.md` files on its next session—just ask normally, or name a skill directly (e.g. *"use `pr-reviewer` on my git diff"*).
 
 ---
 
@@ -28,16 +34,30 @@ npx skilz add minimal-starter --offline
 
 | Command | Description |
 | --- | --- |
-| `skilz` / `skilz init` | Interactive TUI: explore what each skill does & why you need it, or install with full Back navigation. |
-| `skilz info <skill-or-preset>` | Show a clean card explaining what a skill/preset is used for, why you need it, risk tier, and install command. |
-| `skilz add <skill-or-preset...>` | Non-interactive install (`--agent`, `--global`, `--offline`). |
-| `skilz remove [skills...]` | Interactive or direct removal of agent links without deleting `~/.skilz/cache`. |
-| `skilz list` | Display installed skills, target agents, cache status, and risk tier (`--global`). |
-| `skilz search <query>` | Search the registry and presets by name, category, tag, or description. |
+| `skilz` / `skilz init` | Interactive terminal UI: explore skills by role, install presets or cherry-pick with Back navigation, list installed skills, or run `doctor`. |
+| `skilz search [query]` | Browse or filter the registry (`-r, --role <role>`, `-c, --category <category>`). Uses a compact grouped table for large results. |
+| `skilz info <id>` | Show a skill or preset card: **What it's used for**, **Why you need it**, risk tier, upstream repo, and install command. |
+| `skilz add <targets...>` | Non-interactive install of skills or presets (`-a, --agent`, `-g, --global`, `--offline`). |
+| `skilz remove [skills...]` | Remove links from target agent folders without deleting `~/.skilz/cache`. |
+| `skilz list` | Display installed skills, risk tiers, cache status, and target agents (`-g, --global`). |
 | `skilz sync` | Restore all workspace skills recorded in `skilz.lock.json` (`--offline`). |
-| `skilz update [skill]` | Refresh cached upstream skills via shallow git sparse-checkout (or GitHub tarball/raw fallback). |
-| `skilz doctor` | Audit installed skills for broken symlinks, missing `SKILL.md`, invalid frontmatter, or duplicate names. |
-| `skilz create <skill-name>` | Scaffold a valid community skill folder (`SKILL.md`, optional `references/` & `scripts/`) ready for a PR. |
+| `skilz update [skill]` | Refresh cached upstream GitHub skills via shallow sparse-checkout (or tarball/raw fallback). |
+| `skilz doctor` | Audit installed skills for broken symlinks, missing `SKILL.md`, invalid YAML frontmatter, or duplicate name conflicts. |
+| `skilz create <name>` | Scaffold a valid community skill folder (`SKILL.md`, optional `--with-references` and `--with-scripts`) ready for a PR. |
+
+---
+
+## Curated Catalog (31 Skills, 6 Presets)
+
+Skills are organized by **Role** so you can find what you need without scrolling through a wall of text:
+
+- **Developer** (`-r developer`) — `superpowers`, `grill-me`, `handoff`, `agent-skills`, `ponytail`, `gsd-core`, `mcp-builder`, `skill-creator`, `clean-commit`, `token-saver`, `debug-detective`, `refactor-safe`, `api-architect`
+- **Designer & Frontend** (`-r designer`) — `frontend-design`, `taste-skill`, `impeccable`, `emil-design`
+- **Video Editor & AI Media** (`-r video-editor`) — `remotion-skills`, `ffmpeg-editor`, `video-editing-suite`, `manim-explainer`, `comfyui-video`, `free-ai-video-guide`, `short-form-editor`
+- **Writer & Content** (`-r writer`) — `humanizer`, `doc-coauthoring`, `doc-writer`
+- **QA, Testing & Security** (`-r qa-security`) — `pr-reviewer`, `test-writer`, `security-audit`, `webapp-testing`
+
+**Curated Presets:** `core-dev`, `frontend-craft`, `full-stack`, `low-token`, `minimal-starter`, `video-creator`.
 
 ---
 
@@ -56,16 +76,17 @@ npx skilz add minimal-starter --offline
 ## Architecture
 
 - **No third-party mirroring:** `registry/registry.json` indexes upstream skills by GitHub `owner/repo`, `ref`, subdirectory `path`, license, and risk tier (`text-only`, `runs-scripts`, `network`).
-- **Offline-first local cache:** Downloaded skills are stored canonically in `~/.skilz/cache/<skill-id>/` (overrideable via `SKILZ_CACHE_DIR`).
-- **Cross-OS linking:** Uses symlinks on Linux/macOS; on Windows attempts directory junctions (`junction`) first and automatically falls back to a clean directory copy if symlink privileges are unavailable.
-- **Team reproducibility:** Workspace installs write `skilz.lock.json` so teammates can run `skilz sync` to restore the exact setup.
-- **Curated presets & community skills:** Conflict-free bundles live in `presets/` (`core-dev`, `frontend-craft`, `full-stack`, `low-token`, `minimal-starter`), and 9 offline-ready community skills live in `skills/`.
+- **Offline-first local cache:** Downloaded skills live canonically in `~/.skilz/cache/<skill-id>/` (overrideable via `SKILZ_CACHE_DIR`).
+- **Cross-OS linking:** Uses symlinks on Linux/macOS; on Windows attempts directory junctions (`junction`) first and falls back to a clean directory copy if symlink privileges are unavailable.
+- **Team reproducibility:** Workspace installs write `skilz.lock.json` so teammates can run `skilz sync` to restore the exact skill setup.
 
 ---
 
-## Contributing
+## Contributing & Security
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for Track A (adding a skill or registry entry) and Track B (CLI development).
+- See [CONTRIBUTING.md](./CONTRIBUTING.md) for Track A (adding a skill or registry entry—no coding required) and Track B (CLI development).
+- See [SECURITY.md](./SECURITY.md) for our risk-tier security model and vulnerability reporting process.
+- See [CHANGELOG.md](./CHANGELOG.md) for release notes.
 
 ## License
 
