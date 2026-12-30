@@ -8,6 +8,22 @@ An offline-first CLI package manager and curated hub for AI coding agent skills 
 
 Fetch skills once from a central registry, explore what each skill does and why you need it, and link them cleanly into the native discovery folders of your coding agents—on Linux, macOS, and Windows.
 
+```text
+$ skilz info debug-detective
+
+  Debug Detective (debug-detective)
+  Role:      Developer   Risk: text-only   License: MIT
+  Source:    bundled (offline-ready)
+
+  What it is used for:
+    Tracking down tricky bugs, test failures, and runtime crashes.
+
+  Why you need it:
+    Stops agents from making blind trial-and-error edits and locks every fix in with a regression test.
+
+  Install:   skilz add debug-detective
+```
+
 ---
 
 ## Quickstart
