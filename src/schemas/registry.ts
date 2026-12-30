@@ -9,10 +9,21 @@ export const SkillCategorySchema = z.enum([
   'engineering',
   'design',
   'frontend',
+  'video',
+  'content',
   'quality',
   'utility',
 ]);
 export type SkillCategory = z.infer<typeof SkillCategorySchema>;
+
+export const SkillRoleSchema = z.enum([
+  'developer',
+  'designer',
+  'video-editor',
+  'writer',
+  'qa-security',
+]);
+export type SkillRole = z.infer<typeof SkillRoleSchema>;
 
 export const UpstreamSourceSchema = z.object({
   type: z.literal('github'),
@@ -56,6 +67,7 @@ export const RegistryEntrySchema = z.object({
   usedFor: z.string().min(6).max(240).optional(),
   /** Clear explanation of why a developer benefits from installing this skill */
   why: z.string().min(10).max(320).optional(),
+  role: SkillRoleSchema.optional(),
   category: SkillCategorySchema,
   tags: z.array(z.string().min(1).max(32)).min(1),
   license: z.string().min(1),

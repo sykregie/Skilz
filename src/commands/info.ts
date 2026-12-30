@@ -7,10 +7,11 @@ import {
   loadRegistry,
 } from '../core/index.js';
 import type { RegistryEntry } from '../schemas/index.js';
-import { formatRiskBadge, padVisible } from './helpers.js';
+import { formatRiskBadge, getSkillRole, padVisible, ROLE_META } from './helpers.js';
 
 export function formatSkillCardLines(skill: RegistryEntry): string[] {
   const ready = isSkillCached(skill.id) || skill.source.type === 'local';
+  const roleLabel = ROLE_META[getSkillRole(skill)].label;
   const sourceLabel =
     skill.source.type === 'local'
       ? pc.green('bundled (offline-ready)')
@@ -23,7 +24,7 @@ export function formatSkillCardLines(skill: RegistryEntry): string[] {
 
   const lines = [
     `${pc.bold(pc.cyan(skill.name))} ${pc.dim(`(${skill.id})`)}`,
-    `${pc.dim('Category:')}  ${skill.category}   ${pc.dim('Risk:')} ${formatRiskBadge(skill.risk)}   ${pc.dim('License:')} ${skill.license}`,
+    `${pc.dim('Role:')}      ${roleLabel}   ${pc.dim('Risk:')} ${formatRiskBadge(skill.risk)}   ${pc.dim('License:')} ${skill.license}`,
     `${pc.dim('Source:')}    ${sourceLabel}`,
     '',
     `${pc.bold('What it is used for:')}`,
@@ -71,7 +72,7 @@ export function runInfoCommand(target: string): void {
       const entry = byId.get(skillId);
       if (!entry) continue;
       console.log(
-        `  ${padVisible(pc.cyan(entry.id), 18)} ${padVisible(formatRiskBadge(entry.risk), 14)} ${entry.usedFor ?? entry.description}`,
+        `  ${padVisible(pc.cyan(entry.id), 20)} ${padVisible(formatRiskBadge(entry.risk), 14)} ${entry.usedFor ?? entry.description}`,
       );
     }
     console.log('');

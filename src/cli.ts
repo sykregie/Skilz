@@ -66,9 +66,11 @@ program
 
 program
   .command('search [query]')
-  .description('Search the curated registry by name, tag, category, or description')
-  .action((query = '') => {
-    runSearchCommand(query);
+  .description('Search the curated registry by name, tag, role, category, or description')
+  .option('-r, --role <role>', 'Filter by role (developer, designer, video-editor, writer, qa-security)')
+  .option('-c, --category <category>', 'Filter by category (workflow, engineering, frontend, design, video, content, quality, utility)')
+  .action((query = '', opts: { role?: string; category?: string }) => {
+    runSearchCommand(query, opts);
   });
 
 program

@@ -18,7 +18,66 @@ import {
   type RegistryEntry,
   type RiskTier,
   type Scope,
+  type SkillRole,
 } from '../schemas/index.js';
+
+export const ROLE_ORDER: SkillRole[] = [
+  'developer',
+  'designer',
+  'video-editor',
+  'writer',
+  'qa-security',
+];
+
+export const ROLE_META: Record<SkillRole, { label: string; short: string; tagline: string }> = {
+  developer: {
+    label: 'Developer',
+    short: 'Developer',
+    tagline: 'Coding, planning, debugging, APIs, MCP, git',
+  },
+  designer: {
+    label: 'Designer & Frontend',
+    short: 'Designer',
+    tagline: 'UI craft, typography, taste, motion',
+  },
+  'video-editor': {
+    label: 'Video Editor & AI Media',
+    short: 'Video Editor',
+    tagline: 'Remotion, FFmpeg, Manim, ComfyUI, free AI video',
+  },
+  writer: {
+    label: 'Writer & Content',
+    short: 'Writer',
+    tagline: 'Humanized copy, READMEs, technical specs & RFCs',
+  },
+  'qa-security': {
+    label: 'QA, Testing & Security',
+    short: 'QA & Security',
+    tagline: 'PR review, unit/E2E tests, AppSec audits',
+  },
+};
+
+export function getSkillRole(entry: RegistryEntry): SkillRole {
+  if (entry.role) return entry.role;
+  switch (entry.category) {
+    case 'design':
+    case 'frontend':
+      return 'designer';
+    case 'video':
+      return 'video-editor';
+    case 'content':
+      return 'writer';
+    case 'quality':
+      return 'qa-security';
+    default:
+      return 'developer';
+  }
+}
+
+export function truncateText(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  return `${text.slice(0, Math.max(0, maxLen - 1)).trimEnd()}…`;
+}
 
 // eslint-disable-next-line no-control-regex
 const ANSI_REGEX = /\u001b\[[0-9;]*m/g;

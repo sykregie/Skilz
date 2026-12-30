@@ -1,0 +1,13 @@
+{
+  "id": "video-creator",
+  "name": "Video & AI Media Creator",
+  "description": "Complete video production pack: Remotion programmatic video, FFmpeg automation, Manim explainers, ComfyUI/Wan local AI video, and free short-form workflows.",
+  "skills": [
+    "remotion-skills",
+    "ffmpeg-editor",
+    "free-ai-video-guide",
+    "short-form-editor",
+    "comfyui-video"
+  ],
+  "tags": ["video", "ai-video", "ffmpeg", "remotion", "comfyui", "free"]
+}

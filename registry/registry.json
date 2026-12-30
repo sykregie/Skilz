@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updatedAt": "2026-12-31T00:00:00.000Z",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-31T00:15:00.000Z",
   "skills": [
     {
       "id": "superpowers",
@@ -8,6 +8,7 @@
       "description": "Structured agentic software engineering workflow covering brainstorming, planning, TDD, debugging, and code review.",
       "usedFor": "End-to-end feature delivery with structured planning, TDD, and review gates.",
       "why": "Stops agents from rushing into messy code by enforcing a disciplined plan-test-verify workflow.",
+      "role": "developer",
       "category": "workflow",
       "tags": ["tdd", "planning", "debugging", "workflow", "engineering"],
       "license": "MIT",
@@ -27,6 +28,7 @@
       "description": "Relentlessly interviews you about a plan or design to resolve ambiguities and surface edge cases before coding.",
       "usedFor": "Stress-testing specs, architectures, and feature ideas before writing code.",
       "why": "Catches hidden assumptions and edge cases up front so you don't waste hours rebuilding the wrong thing.",
+      "role": "developer",
       "category": "workflow",
       "tags": ["planning", "interview", "design", "spec", "architecture"],
       "license": "MIT",
@@ -46,6 +48,7 @@
       "description": "Generates concise, high-signal session handoff summaries so a fresh agent context can resume without losing state.",
       "usedFor": "Summarizing progress, decisions, and next steps when switching or resetting chat sessions.",
       "why": "Prevents context-window amnesia so a new session picks up seamlessly without repeating past mistakes.",
+      "role": "developer",
       "category": "workflow",
       "tags": ["handoff", "context", "memory", "session", "workflow"],
       "license": "MIT",
@@ -65,6 +68,7 @@
       "description": "Production engineering skills for web performance, architecture audits, accessibility, and pragmatic code delivery.",
       "usedFor": "Auditing web performance, accessibility, and production engineering quality.",
       "why": "Brings battle-tested web engineering standards directly into your agent's default habits.",
+      "role": "developer",
       "category": "engineering",
       "tags": ["engineering", "performance", "architecture", "web", "best-practices"],
       "license": "MIT",
@@ -82,8 +86,9 @@
       "id": "ponytail",
       "name": "Ponytail",
       "description": "Disciplined engineering workflow skill that keeps agent changes scoped, verifiable, and easy to review.",
-      "usedFor": "Keeping multi-file agent edits tightly scoped and verifiable.",
-      "why": "Prevents sprawling diffs and unrequested side-edits that make pull requests painful to review.",
+      "usedFor": "Keeping multi-file agent edits tightly scoped and avoiding over-engineering.",
+      "why": "Prevents sprawling diffs and unnecessary dependencies when simpler native solutions exist.",
+      "role": "developer",
       "category": "engineering",
       "tags": ["workflow", "discipline", "review", "scoping"],
       "license": "MIT",
@@ -103,6 +108,7 @@
       "description": "Get-Stuff-Done core execution protocol for breaking complex projects into atomic, verifiable milestones.",
       "usedFor": "Breaking large projects into small, concrete, verifiable milestones.",
       "why": "Keeps long coding tasks moving forward with clear checkpoints instead of stalling mid-way.",
+      "role": "developer",
       "category": "workflow",
       "tags": ["milestones", "execution", "planning", "delivery"],
       "license": "MIT",
@@ -117,11 +123,137 @@
       }
     },
     {
+      "id": "mcp-builder",
+      "name": "MCP Builder",
+      "description": "Best practices and step-by-step workflow for building reliable Model Context Protocol (MCP) servers in TypeScript or Python.",
+      "usedFor": "Creating custom MCP servers that connect AI agents to your APIs and tools.",
+      "why": "Helps you design clean tool schemas, error handling, and pagination so agents use your MCP reliably.",
+      "role": "developer",
+      "category": "engineering",
+      "tags": ["mcp", "tools", "typescript", "python", "integrations"],
+      "license": "Apache-2.0",
+      "risk": "text-only",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/mcp-builder"
+      }
+    },
+    {
+      "id": "skill-creator",
+      "name": "Skill Creator",
+      "description": "Step-by-step guide and conventions for authoring, structuring, and testing high-signal SKILL.md packages.",
+      "usedFor": "Authoring and packaging your own custom SKILL.md skills.",
+      "why": "Ensures your custom skills trigger reliably and follow the open SKILL.md standard.",
+      "role": "developer",
+      "category": "utility",
+      "tags": ["authoring", "skill-md", "meta", "tooling"],
+      "license": "Apache-2.0",
+      "risk": "runs-scripts",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/skill-creator"
+      }
+    },
+    {
+      "id": "clean-commit",
+      "name": "Clean Commit",
+      "description": "Crafts atomic Conventional Commits messages with clear intent, scoped subjects, and zero fluff.",
+      "usedFor": "Generating clear Conventional Commits messages from your staged git diff.",
+      "why": "Eliminates vague 'fix stuff' commits and keeps git history readable for changelogs and teammates.",
+      "role": "developer",
+      "category": "utility",
+      "tags": ["git", "commits", "conventional-commits", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/clean-commit"
+      }
+    },
+    {
+      "id": "token-saver",
+      "name": "Token Saver",
+      "description": "Keeps agent responses, file reads, and tool calls lean to minimize context bloat and token spend.",
+      "usedFor": "Reducing context window usage and speeding up everyday coding sessions.",
+      "why": "Cuts wasted tokens and keeps long sessions sharp instead of hitting context limits early.",
+      "role": "developer",
+      "category": "utility",
+      "tags": ["tokens", "efficiency", "context", "low-token", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/token-saver"
+      }
+    },
+    {
+      "id": "debug-detective",
+      "name": "Debug Detective",
+      "description": "Guides systematic root-cause debugging by reproducing issues, isolating variables, and verifying fixes instead of guessing.",
+      "usedFor": "Tracking down tricky bugs, test failures, and runtime crashes.",
+      "why": "Stops agents from making blind trial-and-error edits and locks every fix in with a regression test.",
+      "role": "developer",
+      "category": "engineering",
+      "tags": ["debugging", "root-cause", "troubleshooting", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/debug-detective"
+      }
+    },
+    {
+      "id": "refactor-safe",
+      "name": "Refactor Safe",
+      "description": "Performs incremental, behavior-preserving refactors in small verified steps without introducing silent regressions.",
+      "usedFor": "Cleaning up messy code, splitting large files, and reducing technical debt safely.",
+      "why": "Prevents risky big-bang rewrites by verifying behavior after every small step.",
+      "role": "developer",
+      "category": "engineering",
+      "tags": ["refactoring", "clean-code", "maintainability", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/refactor-safe"
+      }
+    },
+    {
+      "id": "api-architect",
+      "name": "API Architect",
+      "description": "Designs clean, predictable REST and RPC APIs with consistent schemas, pagination, status codes, and clear error contracts.",
+      "usedFor": "Designing backend endpoints, JSON contracts, validation, and error responses.",
+      "why": "Keeps your API consistent and predictable so frontend and external clients integrate effortlessly.",
+      "role": "developer",
+      "category": "engineering",
+      "tags": ["api", "rest", "backend", "schema", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/api-architect"
+      }
+    },
+    {
       "id": "frontend-design",
       "name": "Frontend Design",
       "description": "Guides agents to craft distinctive, production-grade frontend interfaces with deliberate typography, color, and motion.",
       "usedFor": "Building polished web pages, dashboards, and components with strong visual identity.",
       "why": "Replaces bland, cookie-cutter AI layouts with cohesive typography, color systems, and spacing.",
+      "role": "designer",
       "category": "frontend",
       "tags": ["ui", "design", "css", "typography", "frontend"],
       "license": "Apache-2.0",
@@ -141,6 +273,7 @@
       "description": "Opinionated aesthetic taste guidelines to eliminate generic AI UI patterns and elevate visual polish.",
       "usedFor": "Upgrading visual taste, color restraint, and modern UI craft.",
       "why": "Eliminates cliché gradients and cluttered cards so your app feels intentionally designed.",
+      "role": "designer",
       "category": "design",
       "tags": ["taste", "aesthetics", "ui", "design", "polish"],
       "license": "MIT",
@@ -160,6 +293,7 @@
       "description": "Design critique and craft toolkit for refining layout rhythm, visual hierarchy, copy clarity, and micro-interactions.",
       "usedFor": "Critiquing and polishing UI layout hierarchy, microcopy, and UX details.",
       "why": "Gives you an automated design review pass that spots alignment, contrast, and UX friction.",
+      "role": "designer",
       "category": "design",
       "tags": ["design", "critique", "layout", "hierarchy", "ux"],
       "license": "Apache-2.0",
@@ -179,6 +313,7 @@
       "description": "Design engineering principles for tactile web animations, spring physics, and responsive UI interactions.",
       "usedFor": "Crafting smooth, natural web animations and responsive interactive components.",
       "why": "Makes transitions feel fast and tactile instead of sluggish or jarring.",
+      "role": "designer",
       "category": "frontend",
       "tags": ["animation", "motion", "design-engineering", "react", "ui"],
       "license": "MIT",
@@ -193,12 +328,147 @@
       }
     },
     {
+      "id": "remotion-skills",
+      "name": "Remotion Skills",
+      "description": "Official Remotion agent skills for creating, styling, previewing, and rendering programmatic React videos.",
+      "usedFor": "Building promo videos, motion graphics, and data-driven videos with React & Remotion.",
+      "why": "Teaches agents exact Remotion timeline, audio, typography, and rendering rules so videos render cleanly.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["remotion", "video", "motion-graphics", "react", "rendering"],
+      "license": "MIT",
+      "risk": "runs-scripts",
+      "author": "remotion-dev",
+      "homepage": "https://github.com/remotion-dev/skills",
+      "source": {
+        "type": "github",
+        "repo": "remotion-dev/skills",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "ffmpeg-editor",
+      "name": "FFmpeg Editor",
+      "description": "Local FFmpeg video editing skill for cutting, joining, removing silences, burning captions, and loudness normalization.",
+      "usedFor": "Automating local video cuts, silence removal, subtitles, and -14 LUFS audio export.",
+      "why": "Turns natural language into reliable, free local FFmpeg pipelines without paid editing software.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["ffmpeg", "video-editing", "captions", "audio", "free"],
+      "license": "MIT",
+      "risk": "runs-scripts",
+      "author": "kajisho5",
+      "homepage": "https://github.com/kajisho5/ffmpeg-skill",
+      "source": {
+        "type": "github",
+        "repo": "kajisho5/ffmpeg-skill",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "video-editing-suite",
+      "name": "Agents Video Editing Suite",
+      "description": "Multi-tool video editing playbooks covering FFmpeg, Remotion, Motion Canvas, Blender, Three.js, and local ComfyUI/Wan pipelines.",
+      "usedFor": "Combining FFmpeg, Remotion, Blender, Motion Canvas, and local AI video generation.",
+      "why": "Gives your agent a complete production toolkit across programmatic, 3D, and open AI video tools.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["video-editing", "blender", "motion-canvas", "comfyui", "wan"],
+      "license": "MIT",
+      "risk": "runs-scripts",
+      "author": "iamaanahmad",
+      "homepage": "https://github.com/iamaanahmad/agents-video-editing-skills",
+      "source": {
+        "type": "github",
+        "repo": "iamaanahmad/agents-video-editing-skills",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "manim-explainer",
+      "name": "Manim Explainer",
+      "description": "Full-stack technical explainer video workflow using Manim Python animations, TTS narration, and FFmpeg muxing.",
+      "usedFor": "Creating 3Blue1Brown-style math, algorithm, and system architecture explainer videos.",
+      "why": "Automates script-to-animation pipelines for crisp, educational tech and math videos for free.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["manim", "animation", "explainer", "python", "video"],
+      "license": "MIT",
+      "risk": "runs-scripts",
+      "author": "Yusuke710",
+      "homepage": "https://github.com/Yusuke710/manim-skill",
+      "source": {
+        "type": "github",
+        "repo": "Yusuke710/manim-skill",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "comfyui-video",
+      "name": "ComfyUI AI Video",
+      "description": "Agent skill for running local ComfyUI workflows including open-source text-to-video, image-to-video (Wan), and voice cloning.",
+      "usedFor": "Generating free local AI videos and images through a self-hosted ComfyUI server.",
+      "why": "Lets you run powerful open-weight AI video models locally with zero monthly subscription fees.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["comfyui", "ai-video", "wan", "local-ai", "free"],
+      "license": "MIT",
+      "risk": "network",
+      "author": "MieMieeeee",
+      "homepage": "https://github.com/MieMieeeee/comfyui-agent-skill",
+      "source": {
+        "type": "github",
+        "repo": "MieMieeeee/comfyui-agent-skill",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "free-ai-video-guide",
+      "name": "Free AI Video Guide",
+      "description": "Guides creators through free and open-source AI video generation and editing pipelines using Wan, LTX-Video, HunyuanVideo, ComfyUI, Whisper, and FFmpeg.",
+      "usedFor": "Building $0/month AI video workflows with Wan, LTX-Video, HunyuanVideo, and FFmpeg.",
+      "why": "Recommends the right free open-source model for your GPU/VRAM and gives ready-to-run pipelines.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["ai-video", "free", "open-source", "wan", "ltx-video", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/free-ai-video-guide"
+      }
+    },
+    {
+      "id": "short-form-editor",
+      "name": "Short-Form Editor",
+      "description": "Automates vertical short-form video editing for TikTok, Reels, and YouTube Shorts including 9:16 framing, silence removal, and dynamic captions.",
+      "usedFor": "Turning raw clips into 9:16 TikTok, Reels, and YouTube Shorts with captions and hooks.",
+      "why": "Speeds up repetitive vertical cropping, caption styling, and audio leveling using free CLI tools.",
+      "role": "video-editor",
+      "category": "video",
+      "tags": ["shorts", "tiktok", "reels", "captions", "ffmpeg", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/short-form-editor"
+      }
+    },
+    {
       "id": "humanizer",
       "name": "Humanizer",
       "description": "Removes stiff AI writing patterns and filler phrasing to make documentation, commit messages, and copy read naturally.",
       "usedFor": "Editing READMEs, release notes, UI microcopy, and articles to sound human.",
       "why": "Strips out robotic phrases and filler so your writing is direct, natural, and trustworthy.",
-      "category": "quality",
+      "role": "writer",
+      "category": "content",
       "tags": ["writing", "copywriting", "docs", "editing", "quality"],
       "license": "MIT",
       "risk": "text-only",
@@ -212,69 +482,13 @@
       }
     },
     {
-      "id": "skill-creator",
-      "name": "Skill Creator",
-      "description": "Step-by-step guide and conventions for authoring, structuring, and testing high-signal SKILL.md packages.",
-      "usedFor": "Authoring and packaging your own custom SKILL.md skills.",
-      "why": "Ensures your custom skills trigger reliably and follow the open SKILL.md standard.",
-      "category": "utility",
-      "tags": ["authoring", "skill-md", "meta", "tooling"],
-      "license": "Apache-2.0",
-      "risk": "runs-scripts",
-      "author": "anthropics",
-      "homepage": "https://github.com/anthropics/skills",
-      "source": {
-        "type": "github",
-        "repo": "anthropics/skills",
-        "ref": "main",
-        "path": "skills/skill-creator"
-      }
-    },
-    {
-      "id": "webapp-testing",
-      "name": "Webapp Testing",
-      "description": "Toolkit for verifying live web applications in a real browser using Playwright scripts, screenshots, and console checks.",
-      "usedFor": "End-to-end testing of local web apps, forms, and UI flows in a real browser.",
-      "why": "Catches broken buttons, console errors, and visual regressions that unit tests miss.",
-      "category": "quality",
-      "tags": ["playwright", "e2e", "browser", "testing", "frontend"],
-      "license": "Apache-2.0",
-      "risk": "runs-scripts",
-      "author": "anthropics",
-      "homepage": "https://github.com/anthropics/skills",
-      "source": {
-        "type": "github",
-        "repo": "anthropics/skills",
-        "ref": "main",
-        "path": "skills/webapp-testing"
-      }
-    },
-    {
-      "id": "mcp-builder",
-      "name": "MCP Builder",
-      "description": "Best practices and step-by-step workflow for building reliable Model Context Protocol (MCP) servers in TypeScript or Python.",
-      "usedFor": "Creating custom MCP servers that connect AI agents to your APIs and tools.",
-      "why": "Helps you design clean tool schemas, error handling, and pagination so agents use your MCP reliably.",
-      "category": "engineering",
-      "tags": ["mcp", "tools", "typescript", "python", "integrations"],
-      "license": "Apache-2.0",
-      "risk": "text-only",
-      "author": "anthropics",
-      "homepage": "https://github.com/anthropics/skills",
-      "source": {
-        "type": "github",
-        "repo": "anthropics/skills",
-        "ref": "main",
-        "path": "skills/mcp-builder"
-      }
-    },
-    {
       "id": "doc-coauthoring",
       "name": "Doc Co-authoring",
       "description": "Structured workflow for co-writing technical specs, RFCs, architecture docs, and design proposals.",
       "usedFor": "Drafting and refining technical proposals, RFCs, and design documents.",
       "why": "Turns scattered notes into clear, decision-ready engineering documents faster.",
-      "category": "workflow",
+      "role": "writer",
+      "category": "content",
       "tags": ["rfc", "specs", "writing", "docs", "planning"],
       "license": "Apache-2.0",
       "risk": "text-only",
@@ -288,19 +502,20 @@
       }
     },
     {
-      "id": "clean-commit",
-      "name": "Clean Commit",
-      "description": "Crafts atomic Conventional Commits messages with clear intent, scoped subjects, and zero fluff.",
-      "usedFor": "Generating clear Conventional Commits messages from your staged git diff.",
-      "why": "Eliminates vague 'fix stuff' commits and keeps git history readable for changelogs and teammates.",
-      "category": "utility",
-      "tags": ["git", "commits", "conventional-commits", "community"],
+      "id": "doc-writer",
+      "name": "Doc Writer",
+      "description": "Writes crisp, developer-first READMEs, setup guides, and API documentation with working examples and zero marketing fluff.",
+      "usedFor": "Writing READMEs, quickstart guides, and clear developer documentation.",
+      "why": "Helps new users and contributors get running in 30 seconds instead of guessing how your repo works.",
+      "role": "writer",
+      "category": "content",
+      "tags": ["docs", "readme", "markdown", "onboarding", "community"],
       "license": "MIT",
       "risk": "text-only",
       "author": "skilz-community",
       "source": {
         "type": "local",
-        "path": "skills/clean-commit"
+        "path": "skills/doc-writer"
       }
     },
     {
@@ -309,6 +524,7 @@
       "description": "Performs structured, high-signal pull request reviews focused on correctness, security, edge cases, and maintainability.",
       "usedFor": "Reviewing pull requests and local diffs before merging.",
       "why": "Surfaces real bugs, security risks, and missing tests without drowning you in style nitpicks.",
+      "role": "qa-security",
       "category": "quality",
       "tags": ["code-review", "pr", "security", "quality", "community"],
       "license": "MIT",
@@ -320,43 +536,12 @@
       }
     },
     {
-      "id": "token-saver",
-      "name": "Token Saver",
-      "description": "Keeps agent responses, file reads, and tool calls lean to minimize context bloat and token spend.",
-      "usedFor": "Reducing context window usage and speeding up everyday coding sessions.",
-      "why": "Cuts wasted tokens and keeps long sessions sharp instead of hitting context limits early.",
-      "category": "utility",
-      "tags": ["tokens", "efficiency", "context", "low-token", "community"],
-      "license": "MIT",
-      "risk": "text-only",
-      "author": "skilz-community",
-      "source": {
-        "type": "local",
-        "path": "skills/token-saver"
-      }
-    },
-    {
-      "id": "debug-detective",
-      "name": "Debug Detective",
-      "description": "Guides systematic root-cause debugging by reproducing issues, isolating variables, and verifying fixes instead of guessing.",
-      "usedFor": "Tracking down tricky bugs, test failures, and runtime crashes.",
-      "why": "Stops agents from making blind trial-and-error edits and locks every fix in with a regression test.",
-      "category": "engineering",
-      "tags": ["debugging", "root-cause", "troubleshooting", "community"],
-      "license": "MIT",
-      "risk": "text-only",
-      "author": "skilz-community",
-      "source": {
-        "type": "local",
-        "path": "skills/debug-detective"
-      }
-    },
-    {
       "id": "test-writer",
       "name": "Test Writer",
       "description": "Writes focused, behavior-driven unit and integration tests covering happy paths, edge cases, and failure modes without brittle mocks.",
       "usedFor": "Adding reliable unit and integration tests for new features or bug fixes.",
       "why": "Produces tests that catch real regressions without breaking every time you refactor internals.",
+      "role": "qa-security",
       "category": "quality",
       "tags": ["testing", "unit-tests", "vitest", "jest", "community"],
       "license": "MIT",
@@ -368,27 +553,12 @@
       }
     },
     {
-      "id": "refactor-safe",
-      "name": "Refactor Safe",
-      "description": "Performs incremental, behavior-preserving refactors in small verified steps without introducing silent regressions.",
-      "usedFor": "Cleaning up messy code, splitting large files, and reducing technical debt safely.",
-      "why": "Prevents risky big-bang rewrites by verifying behavior after every small step.",
-      "category": "engineering",
-      "tags": ["refactoring", "clean-code", "maintainability", "community"],
-      "license": "MIT",
-      "risk": "text-only",
-      "author": "skilz-community",
-      "source": {
-        "type": "local",
-        "path": "skills/refactor-safe"
-      }
-    },
-    {
       "id": "security-audit",
       "name": "Security Audit",
       "description": "Audits application code and configs for common security flaws including injection, path traversal, auth bypass, and secret exposure.",
       "usedFor": "Checking endpoints, file operations, auth flows, and configs for vulnerabilities.",
       "why": "Catches high-impact security issues before your code ships to production or goes open source.",
+      "role": "qa-security",
       "category": "quality",
       "tags": ["security", "appsec", "owasp", "audit", "community"],
       "license": "MIT",
@@ -400,35 +570,23 @@
       }
     },
     {
-      "id": "api-architect",
-      "name": "API Architect",
-      "description": "Designs clean, predictable REST and RPC APIs with consistent schemas, pagination, status codes, and clear error contracts.",
-      "usedFor": "Designing backend endpoints, JSON contracts, validation, and error responses.",
-      "why": "Keeps your API consistent and predictable so frontend and external clients integrate effortlessly.",
-      "category": "engineering",
-      "tags": ["api", "rest", "backend", "schema", "community"],
-      "license": "MIT",
-      "risk": "text-only",
-      "author": "skilz-community",
+      "id": "webapp-testing",
+      "name": "Webapp Testing",
+      "description": "Toolkit for verifying live web applications in a real browser using Playwright scripts, screenshots, and console checks.",
+      "usedFor": "End-to-end testing of local web apps, forms, and UI flows in a real browser.",
+      "why": "Catches broken buttons, console errors, and visual regressions that unit tests miss.",
+      "role": "qa-security",
+      "category": "quality",
+      "tags": ["playwright", "e2e", "browser", "testing", "frontend"],
+      "license": "Apache-2.0",
+      "risk": "runs-scripts",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
       "source": {
-        "type": "local",
-        "path": "skills/api-architect"
-      }
-    },
-    {
-      "id": "doc-writer",
-      "name": "Doc Writer",
-      "description": "Writes crisp, developer-first READMEs, setup guides, and API documentation with working examples and zero marketing fluff.",
-      "usedFor": "Writing READMEs, quickstart guides, and clear developer documentation.",
-      "why": "Helps new users and contributors get running in 30 seconds instead of guessing how your repo works.",
-      "category": "utility",
-      "tags": ["docs", "readme", "markdown", "onboarding", "community"],
-      "license": "MIT",
-      "risk": "text-only",
-      "author": "skilz-community",
-      "source": {
-        "type": "local",
-        "path": "skills/doc-writer"
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/webapp-testing"
       }
     }
   ]
