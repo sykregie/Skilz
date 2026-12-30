@@ -61,7 +61,8 @@ program
   .alias('ls')
   .description('List installed skills, target agents, cache status, and risk tiers')
   .option('-g, --global', 'List globally installed skills')
-  .action((opts: { global?: boolean }) => {
+  .option('--json', 'Output results as JSON')
+  .action((opts: { global?: boolean; json?: boolean }) => {
     runListCommand(opts);
   });
 
@@ -100,7 +101,8 @@ program
   .command('doctor')
   .description('Audit installed skills for broken symlinks, invalid frontmatter, or name conflicts')
   .option('-g, --global', 'Audit globally installed skills')
-  .action((opts: { global?: boolean }) => {
+  .option('--json', 'Output results as JSON')
+  .action((opts: { global?: boolean; json?: boolean }) => {
     runDoctorCommand(opts);
   });
 

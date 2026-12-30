@@ -12,6 +12,7 @@ import type { AgentId, Scope } from '../schemas/index.js';
 
 export interface DoctorOptions {
   global?: boolean;
+  json?: boolean;
   cwd?: string;
 }
 
@@ -105,6 +106,28 @@ export function auditInstalledSkills(
 export function runDoctorCommand(options: DoctorOptions = {}): void {
   const scope: Scope = options.global ? 'global' : 'workspace';
   const { checked, issues } = auditInstalledSkills(scope, { cwd: options.cwd });
+  const errors = issues.filter((i) => i.severity === 'error');
+  const warnings = issues.filter((i) => i.severity === 'warning');
+
+  if (options.json) {
+    console.log(
+      JSON.stringify(
+        {
+          scope,
+          checked,
+          errors: errors.length,
+          warnings: warnings.length,
+          issues,
+        },
+        null,
+        2,
+      ),
+    );
+    if (errors.length > 0) {
+      process.exitCode = 1;
+    }
+    return;
+  }
 
   console.log(pc.bold(`skilz doctor (${scope} scope)`));
 
@@ -112,9 +135,6 @@ export function runDoctorCommand(options: DoctorOptions = {}): void {
     console.log(pc.green('✓ No installed skills found to audit; environment looks clean.'));
     return;
   }
-
-  const errors = issues.filter((i) => i.severity === 'error');
-  const warnings = issues.filter((i) => i.severity === 'warning');
 
   for (const issue of issues) {
     const icon = issue.severity === 'error' ? pc.red('✗') : pc.yellow('!');

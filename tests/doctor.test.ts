@@ -1,8 +1,8 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { auditInstalledSkills } from '../src/commands/doctor.js';
+import { auditInstalledSkills, runDoctorCommand } from '../src/commands/doctor.js';
 import { linkSkill } from '../src/core/linker.js';
 
 const tempDirs: string[] = [];
@@ -64,5 +64,36 @@ describe('skilz doctor auditor', () => {
     expect(issues.some((i) => i.message.includes('Broken symlink'))).toBe(true);
     expect(issues.some((i) => i.message.includes('Duplicate frontmatter skill name'))).toBe(true);
     expect(issues.some((i) => i.message.includes('Missing SKILL.md'))).toBe(true);
+  });
+
+  it('outputs structured JSON and sets exitCode on errors when --json is passed', () => {
+    const ws = makeTempDir('skilz-doc-json-');
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const prevExitCode = process.exitCode;
+    process.exitCode = undefined;
+    try {
+      runDoctorCommand({ cwd: ws, json: true });
+      const cleanPayload = JSON.parse(String(logSpy.mock.calls.at(-1)?.[0]));
+      expect(cleanPayload).toEqual({
+        scope: 'workspace',
+        checked: 0,
+        errors: 0,
+        warnings: 0,
+        issues: [],
+      });
+      expect(process.exitCode).toBeUndefined();
+
+      mkdirSync(join(ws, '.cursor', 'skills', 'broken-entry'), { recursive: true });
+      runDoctorCommand({ cwd: ws, json: true });
+      const errPayload = JSON.parse(String(logSpy.mock.calls.at(-1)?.[0]));
+      expect(errPayload.scope).toBe('workspace');
+      expect(errPayload.checked).toBe(1);
+      expect(errPayload.errors).toBeGreaterThan(0);
+      expect(Array.isArray(errPayload.issues)).toBe(true);
+      expect(process.exitCode).toBe(1);
+    } finally {
+      process.exitCode = prevExitCode;
+      logSpy.mockRestore();
+    }
   });
 });

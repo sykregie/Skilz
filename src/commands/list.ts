@@ -15,13 +15,23 @@ import { formatRiskBadge, padVisible } from './helpers.js';
 
 export interface ListOptions {
   global?: boolean;
+  json?: boolean;
+  cwd?: string;
 }
 
-export function runListCommand(options: ListOptions = {}): void {
-  const scope: Scope = options.global ? 'global' : 'workspace';
-  const cwd = process.cwd();
-  const registry = loadRegistry();
+export interface ListedSkill {
+  id: string;
+  risk: string;
+  cached: boolean;
+  agents: Array<{ id: AgentId; broken: boolean }>;
+}
 
+export function collectInstalledSkills(
+  scope: Scope,
+  options?: { cwd?: string },
+): ListedSkill[] {
+  const cwd = options?.cwd ?? process.cwd();
+  const registry = loadRegistry();
   const skillAgents = new Map<string, AgentId[]>();
 
   for (const agentId of ALL_AGENT_IDS) {
@@ -41,7 +51,32 @@ export function runListCommand(options: ListOptions = {}): void {
     }
   }
 
-  if (skillAgents.size === 0) {
+  return Array.from(skillAgents.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([skillId, agents]) => {
+      const regEntry = findRegistryEntry(skillId, registry);
+      return {
+        id: skillId,
+        risk: regEntry ? regEntry.risk : 'custom',
+        cached: isSkillCached(skillId),
+        agents: agents.map((a) => ({
+          id: AGENTS[a].id,
+          broken: inspectSkillLink(getAgentSkillPath(a, skillId, scope, { cwd })).broken,
+        })),
+      };
+    });
+}
+
+export function runListCommand(options: ListOptions = {}): void {
+  const scope: Scope = options.global ? 'global' : 'workspace';
+  const skills = collectInstalledSkills(scope, { cwd: options.cwd });
+
+  if (options.json) {
+    console.log(JSON.stringify({ scope, skills }, null, 2));
+    return;
+  }
+
+  if (skills.length === 0) {
     console.log(
       pc.dim(
         `No skills installed in ${scope} scope. Run \`skilz\` or \`skilz add <skill>\` to install.`,
@@ -58,20 +93,19 @@ export function runListCommand(options: ListOptions = {}): void {
   );
   console.log(pc.dim(`  ${'─'.repeat(70)}`));
 
-  for (const [skillId, agents] of Array.from(skillAgents.entries()).sort()) {
-    const regEntry = findRegistryEntry(skillId, registry);
-    const cached = isSkillCached(skillId);
-    const riskText = regEntry ? formatRiskBadge(regEntry.risk) : pc.dim('custom');
-    const cacheText = cached ? pc.green('cached') : pc.yellow('uncached');
+  for (const skill of skills) {
+    const riskText =
+      skill.risk === 'custom'
+        ? pc.dim('custom')
+        : formatRiskBadge(skill.risk as 'text-only' | 'runs-scripts' | 'network');
+    const cacheText = skill.cached ? pc.green('cached') : pc.yellow('uncached');
 
-    const agentBadges = agents.map((a) => {
-      const inspection = inspectSkillLink(getAgentSkillPath(a, skillId, scope, { cwd }));
-      const label = AGENTS[a].id;
-      return inspection.broken ? pc.red(`${label} (broken)`) : pc.cyan(label);
-    });
+    const agentBadges = skill.agents.map((a) =>
+      a.broken ? pc.red(`${a.id} (broken)`) : pc.cyan(a.id),
+    );
 
     console.log(
-      `  ${padVisible(pc.bold(skillId), 20)} ${padVisible(riskText, 14)} ${padVisible(cacheText, 11)} ${agentBadges.join(', ')}`,
+      `  ${padVisible(pc.bold(skill.id), 20)} ${padVisible(riskText, 14)} ${padVisible(cacheText, 11)} ${agentBadges.join(', ')}`,
     );
   }
 }
