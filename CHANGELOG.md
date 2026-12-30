@@ -3,6 +3,16 @@
 All notable changes to `skilz` are documented in this file.
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-31
+
+### Added
+- `--json` output flag on `skilz list` and `skilz doctor` for scripting and CI pipelines (#4 by @zgndia).
+- Terminal demo GIF in `README.md`.
+
+### Changed
+- Renamed npm package to `skilz-cli` (keeping the `skilz` CLI binary).
+- Optimized GitHub Actions CI matrix to avoid macOS runner queue timeouts.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

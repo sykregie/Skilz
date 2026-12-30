@@ -1,6 +1,6 @@
 {
   "name": "skilz-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline-first CLI package manager and curated hub for AI coding agent skills (SKILL.md)",
   "type": "module",
   "license": "MIT",

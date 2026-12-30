@@ -1,6 +1,10 @@
 name: Release & Publish to npm
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
   release:
     types: [published]
   workflow_dispatch:
@@ -23,12 +27,28 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           cache: npm
 
+      - name: Check if version is already published on npm
+        id: check
+        run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${PKG_VERSION} is already published on npm. Skipping."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${PKG_VERSION} is new — ready to publish."
+          fi
+
       - name: Install dependencies
+        if: steps.check.outputs.published == 'false'
         run: npm ci
 
       - name: Verify, validate, and build
+        if: steps.check.outputs.published == 'false'
         run: npm run prepublishOnly
 
       # Uses npm Trusted Publishing (OIDC via id-token: write) — no NPM_TOKEN secret required
       - name: Publish to npm
+        if: steps.check.outputs.published == 'false'
         run: npm publish --provenance --access public
