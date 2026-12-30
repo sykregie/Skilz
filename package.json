@@ -1,0 +1,66 @@
+{
+  "name": "skilz",
+  "version": "0.1.0",
+  "description": "Offline-first CLI package manager and curated hub for AI coding agent skills (SKILL.md)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/sykregie/Skilz#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sykregie/Skilz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sykregie/Skilz/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "skilz": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "registry",
+    "presets",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:registry": "tsx scripts/validate-registry.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run validate:registry && npm run build"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "skills",
+    "skill-md",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "gemini-cli",
+    "opencode",
+    "cli"
+  ],
+  "dependencies": {
+    "@clack/prompts": "^0.10.1",
+    "commander": "^13.1.0",
+    "gray-matter": "^4.0.3",
+    "picocolors": "^1.1.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

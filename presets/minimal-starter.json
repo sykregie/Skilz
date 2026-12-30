@@ -1,0 +1,11 @@
+{
+  "id": "minimal-starter",
+  "name": "Minimal Starter",
+  "description": "Lightweight, offline-ready starter pack of local community skills with minimal token overhead.",
+  "skills": [
+    "clean-commit",
+    "pr-reviewer",
+    "token-saver"
+  ],
+  "tags": ["minimal", "low-token", "offline"]
+}

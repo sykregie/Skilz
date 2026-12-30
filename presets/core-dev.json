@@ -1,0 +1,13 @@
+{
+  "id": "core-dev",
+  "name": "Core Engineering",
+  "description": "Conflict-free engineering bundle for planning, disciplined delivery, clean commits, and structured code reviews.",
+  "skills": [
+    "grill-me",
+    "handoff",
+    "agent-skills",
+    "clean-commit",
+    "pr-reviewer"
+  ],
+  "tags": ["engineering", "workflow", "recommended"]
+}

@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-30T00:00:00.000Z",
+  "skills": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "description": "Structured agentic software engineering workflow covering brainstorming, planning, TDD, debugging, and code review.",
+      "category": "workflow",
+      "tags": ["tdd", "planning", "debugging", "workflow", "engineering"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "obra",
+      "homepage": "https://github.com/obra/superpowers",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "ref": "main",
+        "path": "skills"
+      }
+    },
+    {
+      "id": "grill-me",
+      "name": "Grill Me",
+      "description": "Relentlessly interviews you about a plan or design to resolve ambiguities and surface edge cases before coding.",
+      "category": "workflow",
+      "tags": ["planning", "interview", "design", "spec", "architecture"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "mattpocock",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": {
+        "type": "github",
+        "repo": "mattpocock/skills",
+        "ref": "main",
+        "path": "grill-me"
+      }
+    },
+    {
+      "id": "handoff",
+      "name": "Handoff",
+      "description": "Generates concise, high-signal session handoff summaries so a fresh agent context can resume without losing state.",
+      "category": "workflow",
+      "tags": ["handoff", "context", "memory", "session", "workflow"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "mattpocock",
+      "homepage": "https://github.com/mattpocock/skills",
+      "source": {
+        "type": "github",
+        "repo": "mattpocock/skills",
+        "ref": "main",
+        "path": "handoff"
+      }
+    },
+    {
+      "id": "agent-skills",
+      "name": "Agent Skills",
+      "description": "Production engineering skills for web performance, architecture audits, accessibility, and pragmatic code delivery.",
+      "category": "engineering",
+      "tags": ["engineering", "performance", "architecture", "web", "best-practices"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "addyosmani",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "source": {
+        "type": "github",
+        "repo": "addyosmani/agent-skills",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "description": "Disciplined engineering workflow skill that keeps agent changes scoped, verifiable, and easy to review.",
+      "category": "engineering",
+      "tags": ["workflow", "discipline", "review", "scoping"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "DietrichGebert",
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "source": {
+        "type": "github",
+        "repo": "DietrichGebert/ponytail",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "gsd-core",
+      "name": "GSD Core",
+      "description": "Get-Stuff-Done core execution protocol for breaking complex projects into atomic, verifiable milestones.",
+      "category": "workflow",
+      "tags": ["milestones", "execution", "planning", "delivery"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "open-gsd",
+      "homepage": "https://github.com/open-gsd/gsd-core",
+      "source": {
+        "type": "github",
+        "repo": "open-gsd/gsd-core",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "frontend-design",
+      "name": "Frontend Design",
+      "description": "Guides agents to craft distinctive, production-grade frontend interfaces with deliberate typography, color, and motion.",
+      "category": "frontend",
+      "tags": ["ui", "design", "css", "typography", "frontend"],
+      "license": "Apache-2.0",
+      "risk": "text-only",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/frontend-design"
+      }
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "description": "Opinionated aesthetic taste guidelines to eliminate generic AI UI patterns and elevate visual polish.",
+      "category": "design",
+      "tags": ["taste", "aesthetics", "ui", "design", "polish"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "Leonxlnx",
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "source": {
+        "type": "github",
+        "repo": "Leonxlnx/taste-skill",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "description": "Design critique and craft toolkit for refining layout rhythm, visual hierarchy, copy clarity, and micro-interactions.",
+      "category": "design",
+      "tags": ["design", "critique", "layout", "hierarchy", "ux"],
+      "license": "Apache-2.0",
+      "risk": "text-only",
+      "author": "pbakaus",
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "source": {
+        "type": "github",
+        "repo": "pbakaus/impeccable",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "emil-design",
+      "name": "Emil Design",
+      "description": "Design engineering principles for tactile web animations, spring physics, and responsive UI interactions.",
+      "category": "frontend",
+      "tags": ["animation", "motion", "design-engineering", "react", "ui"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "emilkowalski",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "source": {
+        "type": "github",
+        "repo": "emilkowalski/skills",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "humanizer",
+      "name": "Humanizer",
+      "description": "Removes stiff AI writing patterns and filler phrasing to make documentation, commit messages, and copy read naturally.",
+      "category": "quality",
+      "tags": ["writing", "copywriting", "docs", "editing", "quality"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "blader",
+      "homepage": "https://github.com/blader/humanizer",
+      "source": {
+        "type": "github",
+        "repo": "blader/humanizer",
+        "ref": "main",
+        "path": "."
+      }
+    },
+    {
+      "id": "skill-creator",
+      "name": "Skill Creator",
+      "description": "Step-by-step guide and conventions for authoring, structuring, and testing high-signal SKILL.md packages.",
+      "category": "utility",
+      "tags": ["authoring", "skill-md", "meta", "tooling"],
+      "license": "Apache-2.0",
+      "risk": "runs-scripts",
+      "author": "anthropics",
+      "homepage": "https://github.com/anthropics/skills",
+      "source": {
+        "type": "github",
+        "repo": "anthropics/skills",
+        "ref": "main",
+        "path": "skills/skill-creator"
+      }
+    },
+    {
+      "id": "clean-commit",
+      "name": "Clean Commit",
+      "description": "Crafts atomic Conventional Commits messages with clear intent, scoped subjects, and zero fluff.",
+      "category": "utility",
+      "tags": ["git", "commits", "conventional-commits", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/clean-commit"
+      }
+    },
+    {
+      "id": "pr-reviewer",
+      "name": "PR Reviewer",
+      "description": "Performs structured, high-signal pull request reviews focused on correctness, security, edge cases, and maintainability.",
+      "category": "quality",
+      "tags": ["code-review", "pr", "security", "quality", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/pr-reviewer"
+      }
+    },
+    {
+      "id": "token-saver",
+      "name": "Token Saver",
+      "description": "Keeps agent responses, file reads, and tool calls lean to minimize context bloat and token spend.",
+      "category": "utility",
+      "tags": ["tokens", "efficiency", "context", "low-token", "community"],
+      "license": "MIT",
+      "risk": "text-only",
+      "author": "skilz-community",
+      "source": {
+        "type": "local",
+        "path": "skills/token-saver"
+      }
+    }
+  ]
+}
