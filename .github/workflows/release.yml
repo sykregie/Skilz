@@ -29,7 +29,6 @@ jobs:
       - name: Verify, validate, and build
         run: npm run prepublishOnly
 
+      # Uses npm Trusted Publishing (OIDC via id-token: write) — no NPM_TOKEN secret required
       - name: Publish to npm
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
