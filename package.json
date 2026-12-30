@@ -1,5 +1,5 @@
 {
-  "name": "skilz",
+  "name": "skilz-cli",
   "version": "0.1.0",
   "description": "Offline-first CLI package manager and curated hub for AI coding agent skills (SKILL.md)",
   "type": "module",
@@ -16,7 +16,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "skilz": "./dist/cli.js"
+    "skilz": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

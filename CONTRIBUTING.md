@@ -24,7 +24,7 @@ We do **not** mirror third-party repositories directly. Instead, add a catalog e
 ### Option 2: Contribute an original community skill
 1. Scaffold a compliant skill folder:
    ```bash
-   npx skilz create my-new-skill
+   npx skilz-cli create my-new-skill
    ```
    Use `--with-references` or `--with-scripts` if your skill includes supplementary files.
 2. Edit `skills/my-new-skill/SKILL.md` with clear YAML frontmatter (`name`, `description`, `license`) and concise, actionable instructions.

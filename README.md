@@ -29,17 +29,21 @@ $ skilz info debug-detective
 ## Quickstart
 
 ```bash
-# Launch the interactive menu (explore skills, install by role/preset, run doctor)
-npx skilz
+# Run instantly without installing
+npx skilz-cli
+
+# Or install globally to use the short `skilz` command anywhere
+npm install -g skilz-cli
+skilz
 
 # Install a curated preset into the current project
-npx skilz add core-dev
+npx skilz-cli add core-dev
 
 # Install offline-ready community skills without network access
-npx skilz add minimal-starter --offline
+npx skilz-cli add minimal-starter --offline
 
 # Install globally for specific agents
-npx skilz add frontend-design humanizer --global --agent antigravity claude-code
+npx skilz-cli add frontend-design humanizer --global --agent antigravity claude-code
 ```
 
 Once installed, your AI agent **automatically discovers** the linked `SKILL.md` files on its next session—just ask normally, or name a skill directly (e.g. *"use `pr-reviewer` on my git diff"*).
