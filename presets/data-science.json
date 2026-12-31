@@ -1,0 +1,13 @@
+{
+  "id": "data-science",
+  "name": "Data Science & Python",
+  "description": "Curated bundle using existing registry skills for Python tooling, technical explainers, debugging, testing, and documentation workflows.",
+  "skills": [
+    "mcp-builder",
+    "manim-explainer",
+    "debug-detective",
+    "test-writer",
+    "doc-writer"
+  ],
+  "tags": ["data-science", "python", "ml", "workflow"]
+}

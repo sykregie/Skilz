@@ -65,7 +65,7 @@ Skills are organized by **Role** so you can find what you need without scrolling
 - **Writer & Content** (`-r writer`) — `humanizer`, `doc-coauthoring`, `doc-writer`
 - **QA, Testing & Security** (`-r qa-security`) — `pr-reviewer`, `test-writer`, `security-audit`, `webapp-testing`
 
-**Curated Presets:** `core-dev`, `frontend-craft`, `full-stack`, `low-token`, `minimal-starter`, `video-creator`.
+**Curated Presets:** `core-dev`, `data-science`, `frontend-craft`, `full-stack`, `low-token`, `minimal-starter`, `video-creator`.
 
 ---
 
